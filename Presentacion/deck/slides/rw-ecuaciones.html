@@ -1,0 +1,27 @@
+<section id="rw-ecuaciones">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic on"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Cómo se calcula: exacto y simulado</h2><div class="meta"><p class="who">PRESENTA: GABRIEL</p><p class="sub">CAMINATA ALEATORIA ·<br>ECUACIONES</p></div></div>
+<div class="grid2" style="flex:1">
+<div class="card sm in" style="--i:0">
+<h3>1 · Deriva y varianza por paso</h3>
+<p class="eq">μ = E[ξ] = p − q = +0.06<br>σ² = (p + q) − μ² ≈ 0.80</p>
+<p class="t24">μ es el empuje promedio hacia la compra; σ² mide cuánto zigzaguea el impulso. Un μ pequeño basta para inclinar el resultado si la sesión es larga.</p>
+</div>
+<div class="card sm in" style="--i:1">
+<h3>2 · Solución exacta con T = 60</h3>
+<p class="eq g">uₜ₊₁ = uₜ · Q    (Q tridiagonal 19×19)<br>P(compra ≤ T) = Σₜ uₜ₋₁(+9) · p</p>
+<p class="t24">uₜ es la distribución del impulso en los estados interiores −9…+9. Q tiene r en la diagonal, p arriba y q abajo; la masa que cruza ±10 se acumula como compra o abandono.</p>
+</div>
+<div class="card sm in" style="--i:2">
+<h3>3 · Sin límite de tiempo (ruina del jugador)</h3>
+<p class="eq o">P(+B) = (1 − ρ^(A+X₀)) / (1 − ρ^(A+B))<br>ρ = q / p = 0.86  →  P(+B) = 81.8 %</p>
+<p class="t24">Las pausas r no cambian a dónde se llega, solo cuánto tarda. Con T = ∞ casi todos terminan comprando: por eso el horizonte finito es indispensable.</p>
+</div>
+<div class="card sm in" style="--i:3">
+<h3>4 · Tiempos y Monte Carlo</h3>
+<p class="eq p">N = (I − Q)⁻¹ ,  E[τ] = N · 1<br>E[X(τ∧T)] = X₀ + μ · E[τ∧T]   (Wald)</p>
+<p class="t24">N da los pasos esperados en cada estado; la identidad de Wald sirve de control. Además simulamos 50 000 trayectorias (semilla 2026) con intervalos de Wilson al 95 %.</p>
+</div>
+</div>
+<aside>GABRIEL (≈1 min). Así calculamos todo. Uno: la deriva mu es p menos q, más 0.06, el empuje promedio hacia la compra; la varianza por paso es p más q menos mu al cuadrado, cerca de 0.8. Dos: la solución exacta con horizonte finito. Guardamos la distribución del impulso en los 19 estados interiores, de menos nueve a más nueve, y la multiplicamos paso a paso por la matriz Q, que es tridiagonal: r en la diagonal, p arriba y q abajo. Lo que cruza más diez se acumula como compra y lo que cruza menos diez como abandono. Tres: si la sesión no tuviera límite, la fórmula clásica de la ruina del jugador da 81.8 por ciento de compra; las pausas no cambian a dónde se llega, solo cuánto se tarda. Cuatro: con la matriz fundamental N obtenemos los tiempos esperados, y la identidad de Wald nos sirve de control. Todo lo exacto lo verificamos con 50 000 trayectorias simuladas.</aside>
+</section>

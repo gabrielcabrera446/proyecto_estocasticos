@@ -1,0 +1,27 @@
+<section id="mc-ecuaciones">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic on"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Las ecuaciones de la cadena</h2><div class="meta"><p class="who">PRESENTA: XIAO</p><p class="sub">CADENA DE MARKOV ·<br>HERRAMIENTAS</p></div></div>
+<div class="grid2" style="flex:1">
+<div class="card sm in" style="--i:0">
+<h3>1 · Evolución en n meses</h3>
+<p class="eq">π⁽ⁿ⁾ = π⁽⁰⁾ · Pⁿ<br>P(Xₙ = j | X₀ = i) = (Pⁿ)ᵢⱼ</p>
+<p class="t24">Multiplicar por P avanza un mes. Pⁿ da la probabilidad de estar en cada estado después de n meses: así salen las curvas de absorción acumulada.</p>
+</div>
+<div class="card sm in" style="--i:1">
+<h3>2 · Matriz fundamental</h3>
+<p class="eq g">N = (I − Q)⁻¹ = I + Q + Q² + …<br>t = N · 1   (meses hasta absorción)</p>
+<p class="t24">Nᵢⱼ cuenta los meses esperados en el estado j partiendo de i. Existe porque ρ(Q) &lt; 1: tarde o temprano la cuenta termina.</p>
+</div>
+<div class="card sm in" style="--i:2">
+<h3>3 · ¿Cómo termina la cuenta?</h3>
+<p class="eq p">B = N · R<br>B[i, DPF] + B[i, cierre] = 1</p>
+<p class="t24">B da la probabilidad de terminar en DPF o en cierre desde cada estado inicial. Con ella respondemos la pregunta del régimen A.</p>
+</div>
+<div class="card sm in" style="--i:3">
+<h3>4 · Cartera de largo plazo</h3>
+<p class="eq o">π* · P = π* ,   Σⱼ π*ⱼ = 1<br>τ = −1 / ln|λ₂| ≈ 7.2 meses</p>
+<p class="t24">En el régimen B la cadena es regular (P² &gt; 0): hay una única π* y toda cartera converge a ella. λ₂ = 0.87 fija la velocidad.</p>
+</div>
+</div>
+<aside>XIAO (≈1 min). Estas son las cuatro herramientas que usamos. Uno: la evolución. La distribución en el mes n es la inicial multiplicada por P a la n; cada multiplicación avanza un mes. Dos: la matriz fundamental N, la inversa de I menos Q, que es la suma de todas las potencias de Q; su entrada i j cuenta los meses que una cuenta que empieza en i pasa en j. Existe porque el radio espectral de Q es menor que uno: la cuenta tarde o temprano termina. Sumando sus filas tenemos el tiempo esperado hasta la absorción. Tres: B igual a N por R da la probabilidad de terminar en DPF o en cierre. Cuatro: en el régimen B resolvemos pi por P igual a pi con la suma igual a uno. Como P al cuadrado es positiva, la estacionaria es única y es el límite desde cualquier cartera; el segundo autovalor, 0.87, da un tiempo de relajación de unos siete meses.</aside>
+</section>

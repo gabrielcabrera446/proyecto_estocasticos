@@ -1,0 +1,19 @@
+<section id="validacion">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic on"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Exacto y Monte Carlo coinciden</h2><div class="meta"><p class="who">PRESENTA: DORIAN</p><p class="sub">VALIDACIÓN ·<br>50 000 TRAYECTORIAS</p></div></div>
+<div class="card in" style="--i:0">
+<table>
+<tr class="th"><th style="width:50%">Métrica</th><th style="text-align:right">Exacto</th><th style="text-align:right">Monte Carlo</th><th style="text-align:right">Error</th></tr>
+<tr><td>RW · P(compra) E1</td><td style="text-align:right">0.2910</td><td style="text-align:right">0.2920</td><td style="text-align:right">0.0009</td></tr>
+<tr><td>RW · P(compra) E3</td><td style="text-align:right">0.1075</td><td style="text-align:right">0.1073</td><td style="text-align:right">0.0002</td></tr>
+<tr><td>MC · P(DPF | E2) tradicional</td><td style="text-align:right">0.2327</td><td style="text-align:right">0.2312</td><td style="text-align:right">0.0015</td></tr>
+<tr><td>MC · P(DPF | E2) programado</td><td style="text-align:right">0.6205</td><td style="text-align:right">0.6207</td><td style="text-align:right">0.0002</td></tr>
+<tr><td>MC · distancia TV de π⁽¹²⁰⁾ a π*</td><td style="text-align:right">0</td><td style="text-align:right">0.0020</td><td style="text-align:right">&lt; 0.008</td></tr>
+</table>
+</div>
+<div class="row" style="margin-top:24px; flex:1; align-items:stretch">
+<div class="card sm in" style="--i:1; flex:1"><h3>Asserts automáticos</h3><p class="t24">Filas que suman 1, ruina del jugador = N·R, identidad de Wald, ρ(Q) &lt; 1 y P² &gt; 0. Si un error supera 3.5 errores estándar, el programa se detiene.</p></div>
+<div class="card sm in" style="--i:2; flex:1"><h3>Números aleatorios comunes</h3><p class="t24">Todos los escenarios usan los mismos uniformes: la diferencia E3 − E1 se debe a los parámetros, no al azar (error estándar 0.17 pp).</p></div>
+</div>
+<aside>DORIAN (≈1 min 10 s). ¿Cómo sabemos que el código está bien? Calculamos todo de dos maneras independientes: de forma exacta con álgebra matricial y por simulación Monte Carlo, y exigimos que coincidan. El main tiene asserts: si el error de una probabilidad supera 3.5 errores estándar, o el de B supera 0.006, el programa se detiene. Además verificamos identidades teóricas: que la matriz fundamental da lo mismo que la fórmula cerrada de la ruina del jugador, la identidad de Wald para la media detenida, que el radio espectral de Q es menor que uno, y que P al cuadrado es positiva. Un detalle técnico: usamos números aleatorios comunes. Todos los escenarios reciben la misma matriz de uniformes, entonces al comparar E3 con E1 la diferencia se debe a los parámetros y no al azar; por eso su error estándar es solo 0.17 puntos.</aside>
+</section>

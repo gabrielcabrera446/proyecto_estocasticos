@@ -64,13 +64,13 @@ Procesos Estocásticos/
 
 El proyecto se ejecuta de manera incremental con compuertas de validación definidas en [`AGENTS.md`](./AGENTS.md):
 
-1. **Fase 1 — Arquitectura y Guías (Estado actual):**  
+1. **Fase 1 — Arquitectura y Guías (completada):**  
    Creación del esqueleto modular, reglas de aislamiento entre agentes (`AGENTS.md`), documentación maestra (`README.md`) y guías de investigación para ambas temáticas. *Sin código, datos sintéticos ni redacción LaTeX prematura.*
-2. **Fase 2 — Investigación y Modelado Matemático (Siguiente despliegue):**  
+2. **Fase 2 — Investigación y Modelado Matemático (completada):**  
    Cada agente temático investiga literatura/fuentes empíricas, selecciona una línea de aplicación, formaliza el modelo estocástico en `research/` y define las preguntas cuantitativas y escenarios comparativos.
-3. **Fase 3 — Implementación Computacional y Resultados:**  
+3. **Fase 3 — Implementación Computacional y Resultados (completada):**  
    Desarrollo del código modular en `src/` (`python3`), ejecución de simulaciones (`>= 10,000` trayectorias en *Random Walks*; análisis matricial + simulación de validación en *Cadenas de Markov*), y exportación de figuras y tablas en `results/`.
-4. **Fase 4 — Redacción IEEE, Empaquetado y Defensa Oral:**  
+4. **Fase 4 — Redacción IEEE, Empaquetado y Defensa Oral (completada; ver `GUIA_EXPOSICION.md`):**  
    Integración de resultados en `Paper_IEEE/` con extensión estricta de **3 a 4 páginas**, compilación local en PDF, verificación del paquete `.zip` entregable y preparación de la exposición oral ejecutiva de **20 minutos**.
 
 ---
@@ -107,9 +107,19 @@ De acuerdo con [`ProyectoIntegrador_2026_1_Proc_Estocasticos.pdf`](./ProyectoInt
 
 ---
 
-## 6. Próximo Paso Inmediato
+## 6. Cómo reproducir todo
 
-Para iniciar el **Despliegue de Fase 2 (Investigación)**:
-1. Revisar [`AGENTS.md`](./AGENTS.md) para respetar el aislamiento y las compuertas de calidad.
-2. Desplegar al agente de **Economía del Comportamiento** siguiendo [`Random_Walks/GUIA_INVESTIGACION.md`](./Random_Walks/GUIA_INVESTIGACION.md).
-3. Desplegar al agente de **Banca y Ahorro** siguiendo [`Cadenas_Markov/GUIA_INVESTIGACION.md`](./Cadenas_Markov/GUIA_INVESTIGACION.md).
+```bash
+pip install numpy pandas matplotlib
+python3 Random_Walks/src/main.py       # caminata aleatoria (≈3 s)
+python3 Cadenas_Markov/src/main.py     # cadena de Markov (≈3 s)
+tectonic Paper_IEEE/main.tex           # informe IEEE (4 páginas)
+```
+
+| Entregable | Ubicación |
+|---|---|
+| Código RW | `Random_Walks/src/` (ver su `README.md`) |
+| Código Markov | `Cadenas_Markov/src/` (ver su `README.md`) |
+| Figuras y tablas | `*/results/figures/` y `*/results/tables/` |
+| Informe IEEE | `Paper_IEEE/main.tex` y `Paper_IEEE/main.pdf` |
+| Reparto de la exposición | `GUIA_EXPOSICION.md` |
