@@ -1,0 +1,18 @@
+<section id="demo">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic on"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Demo en vivo (≈2 min)</h2><div class="meta"><p class="who">PRESENTA: DORIAN</p><p class="sub">CÓDIGO ·<br>CAMBIAR UN PARÁMETRO</p></div></div>
+<div class="row" style="flex:1; align-items:stretch">
+<div class="card in" style="--i:0; flex:1.5; gap:22px">
+<h3 style="margin-bottom:0">Pasos de la demo</h3>
+<div class="step"><p class="sn ">1</p><div style="flex:1"><p class="mono ink" style="font-size:25px; font-weight:600">python3 Random_Walks/src/main.py</p><p class="t24">Tabla resumen: E1 compra 0.2910 exacto vs. 0.2920 Monte Carlo.</p></div></div>
+<div class="step"><p class="sn s">2</p><div style="flex:1"><p class="mono ink" style="font-size:25px; font-weight:600">config.py → E1: p = 0.46 sin cambiar q</p><p class="t24">AssertionError: p + q + r ≠ 1. El modelo se protege solo.</p></div></div>
+<div class="step"><p class="sn o">3</p><div style="flex:1"><p class="mono ink" style="font-size:25px; font-weight:600">E1: p = 0.46, q = 0.34 → correr de nuevo</p><p class="t24">Solo la deriva de urgencia: la compra sube de 29.1 % a 47.7 %.</p></div></div>
+<div class="step"><p class="sn g">4</p><div style="flex:1"><p class="mono ink" style="font-size:25px; font-weight:600">python3 Cadenas_Markov/src/main.py</p><p class="t24">Muestra π*, B = N·R y el umbral λ* = 0.685.</p></div></div>
+</div>
+<div class="col" style="flex:1">
+<div class="card sm in" style="--i:1"><p class="lbl">Paso 3 · compra en E1 (era 29.1 %)</p><p class="big">47.7 %</p><p class="t24">El resto hasta 68 % lo aporta el anclaje X₀ = 3.</p></div>
+<div class="card sm in" style="--i:2; flex:1"><h3>Plan B</h3><p class="t24">Si falla la computadora, abrimos las figuras y tablas ya generadas en results/. Al terminar: devolver p = 0.43 y q = 0.37.</p></div>
+</div>
+</div>
+<aside>DORIAN (≈1 min 45 s). Paso 1: corro el módulo de caminata, aparece la tabla resumen y vemos que exacto y Monte Carlo coinciden. Paso 2: muestro que el modelo se protege: si en config.py cambio p a 0.46 sin ajustar q, las probabilidades ya no suman uno y el programa se detiene con un AssertionError. Paso 3: ajusto también q a 0.34, que es solo la deriva de urgencia sin el anclaje, vuelvo a correr y la compra sube de 29.1 a 47.7 por ciento; el resto hasta 68 lo pone el anclaje X0 igual a tres. Paso 4: corro el módulo de Markov y muestro la estacionaria, B igual a N por R y el umbral lambda estrella. Al terminar, IMPORTANTE: devolver p a 0.43 y q a 0.37. Si algo falla con la computadora, abrimos directamente las figuras ya generadas en results.</aside>
+</section>

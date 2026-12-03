@@ -1,0 +1,27 @@
+<section id="codigo">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic on"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>De la ecuación al gráfico</h2><div class="meta"><p class="who">PRESENTA: DORIAN</p><p class="sub">CÓDIGO ·<br>PYTHON + NUMPY</p></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="--i:0; flex:1; gap:16px">
+<h3 style="margin-bottom:4px">Random_Walks/src</h3>
+<div class="frow"><p class="badge ">RW</p><p class="fname">config.py</p><p class="t24" style="flex:1">escenarios E1–E3b, semilla 2026</p></div>
+<div class="frow"><p class="badge ">RW</p><p class="fname">analytics.py</p><p class="t24" style="flex:1">exacto: propaga Q, N, ruina</p></div>
+<div class="frow"><p class="badge ">RW</p><p class="fname">simulation.py</p><p class="t24" style="flex:1">50 000 rutas con CRN</p></div>
+<div class="frow"><p class="badge ">RW</p><p class="fname">plotting.py</p><p class="t24" style="flex:1">figuras y tablas</p></div>
+<div class="frow"><p class="badge ">RW</p><p class="fname">main.py</p><p class="t24" style="flex:1">orquesta y valida (asserts)</p></div>
+</div>
+<div class="card in" style="--i:1; flex:1; gap:16px">
+<h3 style="margin-bottom:4px">Cadenas_Markov/src</h3>
+<div class="frow"><p class="badge p">MC</p><p class="fname">model.py</p><p class="t24" style="flex:1">4 matrices desde el CSV calibrado</p></div>
+<div class="frow"><p class="badge p">MC</p><p class="fname">analytics.py</p><p class="t24" style="flex:1">Pⁿ, π*, N, B = NR, λ₂</p></div>
+<div class="frow"><p class="badge p">MC</p><p class="fname">simulation.py</p><p class="t24" style="flex:1">50 000 cuentas simuladas</p></div>
+<div class="frow"><p class="badge p">MC</p><p class="fname">plotting.py</p><p class="t24" style="flex:1">figuras y tablas</p></div>
+<div class="frow"><p class="badge p">MC</p><p class="fname">main.py</p><p class="t24" style="flex:1">orquesta y valida (asserts)</p></div>
+</div>
+</div>
+<div class="row" style="margin-top:24px; align-items:stretch">
+<div class="code in" style="--i:2; flex:1.4">$ python3 Random_Walks/src/main.py <span class="c1">  # ≈3 s</span><br>$ python3 Cadenas_Markov/src/main.py <span class="c1"># ≈3 s</span></div>
+<div class="card sm in" style="--i:3; flex:1"><p class="t24">Misma arquitectura en ambos: parámetros → cálculo exacto → simulación → figuras. Un comando regenera todo en results/.</p></div>
+</div>
+<aside>DORIAN (≈1 min). El código está en Python con NumPy, pandas y matplotlib, y las dos aplicaciones están totalmente separadas, como pide el enunciado. Cada una tiene la misma arquitectura: un archivo de parámetros, uno de cálculo exacto, uno de simulación, uno de gráficos y un main que orquesta todo. Con un solo comando cada módulo regenera todas las tablas y figuras en unos tres segundos. En la caminata, analytics construye la matriz tridiagonal Q de los estados interiores y la propaga paso a paso; simulation genera una matriz de 50 000 por 60 uniformes y la convierte en pasos más uno, cero o menos uno. En Markov, model lee las cuatro matrices del CSV de calibración y valida que cada fila sume uno; analytics calcula P a la n, la estacionaria y la matriz fundamental. Todo con semilla fija 2026, así que es reproducible.</aside>
+</section>

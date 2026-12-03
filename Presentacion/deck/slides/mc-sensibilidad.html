@@ -1,0 +1,21 @@
+<section id="mc-sensibilidad">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic on"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Resiste una crisis de liquidez</h2><div class="meta"><p class="who">PRESENTA: ISAAC</p><p class="sub">CADENA DE MARKOV ·<br>SENSIBILIDAD (P6)</p></div></div>
+<div class="row" style="align-items:stretch">
+<div class="card sm in" style="--i:0; flex:1.15">
+<h3>Estrés macro: más choques</h3>
+<p class="eq s">pᵢ,E4 → pᵢ,E4 + δ ,   pᵢᵢ → pᵢᵢ − δ</p>
+<p class="t24">Con δ = 0.08 (8 pp más de choques al mes desde E1, E2 y E3), P(DPF) cae de 23.3 a 20.0 % en el tradicional y de 62.1 a 54.6 % en el programado: el programado sigue 2.7 veces mejor.</p>
+</div>
+<div class="card sm in" style="--i:1; flex:1">
+<h3>Adopción parcial</h3>
+<p class="eq g">P(λ) = (1 − λ)·P_trad + λ·P_prog</p>
+<div class="row" style="gap:22px; align-items:center"><p class="big m g" style="margin:0">λ* = 0.685</p><p class="t24" style="flex:1">adopción para superar 50 % de DPF desde E2</p></div>
+</div>
+</div>
+<div class="fig in" style="--i:2; margin-top:24px">
+<img src="/_blob/0d76f63aecaee2e2c813ab91abb6df3a" alt="Panel a: probabilidad de DPF y fondeo estable ante aumento de choques delta. Panel b: probabilidad de DPF según la adopción lambda, con umbral lambda estrella igual a 0.68" style="width:1000px; height:316px">
+<p class="cap">Limitaciones: la propiedad de Markov ignora cuánto tiempo lleva la cuenta en un estado, y suponemos P constante, sin la estacionalidad de décimos y utilidades.</p>
+</div>
+<aside>ISAAC (≈1 min). Gracias, Xiao. Ahora veamos qué tan robusto es este resultado, con dos análisis de sensibilidad. Primero, estrés macro: subimos hasta 8 puntos por mes la probabilidad de caer en choque de liquidez, compensándola en la permanencia. La probabilidad de DPF baja de 23.3 a 20 por ciento en el tradicional y de 62.1 a 54.6 en el programado; las caídas relativas son parecidas, 14 y 12 por ciento, y el programado sigue siendo 2.7 veces mejor. Segundo, adopción parcial: mezclamos las dos matrices con un peso lambda. Con 68.5 por ciento de adopción efectiva del débito automático, una cuenta transaccional ya tiene más de 50 por ciento de probabilidad de llegar a DPF. Limitaciones: la propiedad de Markov ignora cuánto tiempo lleva la cuenta en un estado, y suponemos homogeneidad temporal, sin la estacionalidad de décimos y utilidades.</aside>
+</section>

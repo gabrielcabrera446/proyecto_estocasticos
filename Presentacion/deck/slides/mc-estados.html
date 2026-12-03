@@ -1,0 +1,18 @@
+<section id="mc-estados">
+<div class="rail"><p class="logo">PE</p><div class="ic"><x-icon name="Home"></x-icon></div><div class="ic"><x-icon name="Activity"></x-icon></div><div class="ic"><x-icon name="Chart"></x-icon></div><div class="ic on"><x-icon name="Link"></x-icon></div><div class="ic"><x-icon name="Lightbulb"></x-icon></div><div class="ic"><x-icon name="Code"></x-icon></div></div>
+<div class="head"><h2>Seis estados, cada mes</h2><div class="meta"><p class="who">PRESENTA: XIAO</p><p class="sub">CADENA DE MARKOV ·<br>ESTADOS Y REGÍMENES</p></div></div>
+<div class="grid3">
+<div class="card sm in" style="--i:0"><p class="pill g">E1</p><h3 style="margin-bottom:6px">Ahorro activo</h3><p class="t24">El saldo sube al menos $20 en el mes.</p></div>
+<div class="card sm in" style="--i:1"><p class="pill o">E2</p><h3 style="margin-bottom:6px">Esporádico</h3><p class="t24">Uso transaccional: el saldo casi no cambia.</p></div>
+<div class="card sm in" style="--i:2"><p class="pill y">E3</p><h3 style="margin-bottom:6px">Dormante</h3><p class="t24">30 días o más sin movimientos.</p></div>
+<div class="card sm in" style="--i:3"><p class="pill s">E4</p><h3 style="margin-bottom:6px">Choque de liquidez</h3><p class="t24">Retiro abrupto por una emergencia.</p></div>
+<div class="card sm in" style="--i:4"><p class="pill p">A1</p><h3 style="margin-bottom:6px">Conversión a DPF</h3><p class="t24">Éxito: el saldo pasa a plazo fijo.</p></div>
+<div class="card sm in" style="--i:5"><p class="pill k">A2</p><h3 style="margin-bottom:6px">Cierre de cuenta</h3><p class="t24">Abandono definitivo del producto.</p></div>
+</div>
+<div class="row" style="margin-top:24px; flex:1; align-items:stretch">
+<div class="card sm in" style="--i:6; flex:1"><h3>Régimen A · una cuenta</h3><p class="t24">A1 y A2 son absorbentes: seguimos una cuenta hasta que termina su ciclo. Pregunta: ¿cómo termina y cuánto tarda?</p></div>
+<div class="card sm in" style="--i:7; flex:1"><h3>Régimen B · la cartera</h3><p class="t24">El DPF vence o se renueva y las bajas se reponen: la cadena es irreducible y aperiódica. Pregunta: ¿a qué cartera converge?</p></div>
+<div class="card sm in" style="--i:8; flex:1"><h3>Supuestos</h3><p class="t24">Propiedad de Markov: el próximo mes depende solo del estado actual. Homogeneidad: P no cambia con el tiempo.</p></div>
+</div>
+<aside>XIAO (≈50 s). La segunda aplicación sigue una cuenta de ahorro mes a mes. Al cierre de cada mes la clasificamos en uno de seis estados, exhaustivos y excluyentes: ahorro activo, esporádico, dormante, choque de liquidez, y dos estados finales: conversión a depósito a plazo fijo, que es el éxito, y cierre de la cuenta. Usamos el mismo espacio de estados en dos regímenes. En el régimen A, los dos finales son absorbentes: seguimos una sola cuenta hasta que termina su ciclo. En el régimen B, el DPF vence o se renueva y las cuentas cerradas se reponen con clientes nuevos, entonces la cadena es irreducible y aperiódica y tiene una distribución estacionaria única: nos dice cómo se ve la cartera del banco a largo plazo. Esto lo hicimos así porque una cadena con dos absorbentes no tiene una estacionaria única.</aside>
+</section>

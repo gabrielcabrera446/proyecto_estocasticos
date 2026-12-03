@@ -1,0 +1,198 @@
+% =====================================================================
+%  Proyecto Integrador — Procesos Estocásticos (USFQ, 2026-1)
+%  Compilar desde la raíz del repo:   tectonic Paper_IEEE/main.tex
+%  (o pdflatex main.tex dos veces dentro de Paper_IEEE/)
+%  Las figuras se leen directamente de */results/figures/ (generadas por main.py)
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Español si está disponible (tectonic/Overleaf lo descargan); si no, nombres manuales
+\IfFileExists{spanish.ldf}{\usepackage[spanish,es-noshorthands,es-tabla]{babel}}{%
+  \usepackage[english]{babel}\providecommand{\decimalpoint}{}%
+  \addto\captionsenglish{\renewcommand{\abstractname}{Resumen}%
+    \renewcommand{\refname}{Referencias}\renewcommand{\tablename}{Tabla}}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../Random_Walks/results/figures/}{../Cadenas_Markov/results/figures/}{figures/}}
+\decimalpoint
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+\begin{document}
+
+\title{Impulso de compra y hábito de ahorro: una caminata aleatoria y una cadena de Markov aplicadas a decisiones financieras de hogares en Ecuador}
+
+% TODO: completar los apellidos de Isaac, Xiao y Dorian
+\author{\IEEEauthorblockN{Gabriel Cabrera, Isaac Espinosa, Xiao Li, Dorian Alvarez}
+\IEEEauthorblockA{Procesos Estocásticos (2026-1) --- Colegio de Ciencias e Ingenierías\\
+Universidad San Francisco de Quito USFQ, Quito, Ecuador}}
+
+\maketitle
+
+\begin{abstract}
+Se estudian dos decisiones financieras cotidianas con procesos estocásticos discretos. Primero, la sesión de compra en línea se modela como una caminata aleatoria perezosa con barreras absorbentes en $+B$ (compra impulsiva) y $-A$ (abandono consciente) y horizonte finito $T=60$ pasos ($\approx3$~min). Con 50\,000 trayectorias por escenario y cálculo exacto por propagación matricial, el escenario base reproduce la tasa global de abandono de carrito (70.9\% frente a 70.2\% empírico); la urgencia con anclaje eleva la compra de 29.1\% a 68.1\%, y un \emph{nudge} de fricción deliberativa la reduce a 10.8\%. Segundo, la cuenta de ahorro se modela como una cadena de Markov mensual de seis estados con dos absorbentes (conversión a depósito a plazo fijo, DPF, y cierre). El ahorro programado con débito automático eleva la probabilidad de llegar a DPF desde una cuenta transaccional de 23.3\% a 62.1\% y la fracción estacionaria de fondeo estable de la cartera de 22.7\% a 56.9\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+caminata aleatoria, cadena de Markov, estados absorbentes, distribución estacionaria, economía del comportamiento, ahorro.
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Introducción}
+Gastar por impulso y no sostener el ahorro son dos caras de un mismo problema: el sesgo hacia el presente \cite{laibson1997}. En Ecuador el comercio electrónico crece con billeteras de pago en un clic, mientras solo una minoría de adultos ahorra formalmente \cite{findex2021}. Ambos fenómenos son secuenciales y ruidosos, por lo que se prestan a modelos estocásticos discretos.
+
+La primera aplicación representa la deliberación de un consumidor frente a un carrito como una acumulación de evidencia a favor o en contra de comprar, idea que en neuroeconomía formaliza el modelo de difusión con deriva \cite{ratcliff1978,krajbich2010}. Su versión discreta es una caminata aleatoria con dos barreras. Las preguntas son: (P1) ¿cuál es la probabilidad de compra, abandono o sesión inconclusa en una sesión de 3~min?, (P2) ¿cuánto tarda la decisión?, y (P3) ¿cuánto cambian estas cifras con presión comercial (anclaje + urgencia) o con un \emph{nudge} \cite{thaler2008}?
+
+La segunda aplicación sigue mes a mes el estado de una cuenta de ahorro hasta que se convierte en DPF o se cierra, y además la composición de largo plazo de la cartera de un banco. Las preguntas son: (P4) ¿con qué probabilidad y en cuántos meses una cuenta llega a DPF?, (P5) ¿hacia qué composición converge la cartera y a qué velocidad?, y (P6) ¿cuánto mejora el ahorro programado y qué tan robusto es ante choques de liquidez \cite{ashraf2006,thaler2004}?
+
+% ---------------------------------------------------------------------
+\section{Metodología}
+
+\subsection{Caminata aleatoria: impulso vs.\ autocontrol}
+\textbf{Modelo.} Sea $X_t\in\{-A,\dots,B\}$ el impulso neto tras $t$ micro-interacciones de $\Delta t=3$~s (mirar foto, precio, envío). Con $X_0$ dado,
+\begin{equation}
+X_{t+1}=X_t+\xi_{t+1},\quad
+\xi=\begin{cases}+1 & \text{prob. } p\ (\text{estímulo hedónico})\\
+0 & \text{prob. } r\ (\text{pausa})\\
+-1 & \text{prob. } q\ (\text{dolor de pagar \cite{prelec1998}})\end{cases}
+\end{equation}
+con $p+q+r=1$, pasos i.i.d.\ y absorción en $+B$ (compra) o $-A$ (abandono). Si $\tau=\min\{t:X_t\in\{-A,B\}\}>T$, la sesión termina inconclusa. Deriva $\mu=p-q$, varianza por paso $\sigma^2=(p+q)-\mu^2$.
+
+\textbf{Supuestos.} Pasos independientes y homogéneos; incrementos unitarios (unidades de evidencia adimensionales, como en el DDM); $T=60$ pasos ancla la duración típica de sesión (2.5--3.2~min). $(p,q,r)$ se calibraron para que el escenario base reproduzca la tasa global de abandono de carrito, 70.22\% \cite{baymard2024}.
+
+\textbf{Escenarios.} E1 base ($A=B=10$, $X_0=0$, $p,q,r=0.43,0.37,0.20$); E2 urgencia + anclaje (precio tachado $X_0=+3$, $p=0.46$, $q=0.34$); E3 \emph{nudge} (confirmación en dos pasos $B=12$, alerta de presupuesto y pausa: $p,q,r=0.40,0.38,0.22$). Dos ablaciones separan los canales del \emph{nudge}: E3a solo cambia $(p,q,r)$ y E3b solo cambia $B$.
+
+\textbf{Cálculo exacto.} Sea $Q$ la matriz tridiagonal de $(A+B-1)\times(A+B-1)$ sobre los estados interiores. Propagando $\mathbf{v}_t=\mathbf{v}_{t-1}Q$ se obtienen $P(\tau=t,X_\tau=\pm)$ para cada $t\le T$. Para $T\to\infty$, $N=(I-Q)^{-1}$ da probabilidades y tiempos de absorción, contrastados con la fórmula cerrada de la ruina del jugador \cite{feller1968}.
+
+\textbf{Simulación.} 50\,000 trayectorias por escenario (semilla 2026, NumPy PCG64), con \emph{números aleatorios comunes}: todos los escenarios usan la misma matriz de uniformes, lo que reduce la varianza de las diferencias. Se reportan intervalos de Wilson al 95\% y se exige $|\hat P-P|<3.5$ errores estándar. Además se barren $p\times B$, $X_0$ y $T$.
+
+\subsection{Cadena de Markov: ciclo de vida de una cuenta de ahorro}
+\textbf{Estados} (corte mensual): $E_1$ ahorro activo ($\Delta$saldo $\ge+\$20$), $E_2$ esporádico/transaccional, $E_3$ dormante ($\ge30$ días sin movimiento), $E_4$ desahorro por choque de liquidez, $A_1$ conversión a DPF y $A_2$ cierre de cuenta.
+
+\textbf{Dos regímenes sobre las mismas filas $E_1$--$E_4$.} En el régimen A (cuenta individual) $A_1,A_2$ son absorbentes y $P=\left(\begin{smallmatrix}Q&R\\0&I\end{smallmatrix}\right)$. En el régimen B (cartera) los DPF vencen o se renuevan y las bajas se reponen con nuevos clientes, de modo que la cadena es irreducible y aperiódica ($P^2>0$). Así, el régimen A responde P4 y el B responde P5. Se comparan dos productos: cuenta tradicional y ahorro programado con débito automático. Cada probabilidad tiene su justificación y fuente en el repositorio (Global Findex, ASOBANCA, BCE y ensayos aleatorizados \cite{ashraf2006,karlan2016}); por ejemplo, una exposición anual a choques del 65.6\% se convierte a mensual con $1-(1-0.656)^{1/12}=0.085$. Para E2 (fila central de $Q$):
+\begin{equation*}
+\begin{array}{lcccccc}
+ & E_1 & E_2 & E_3 & E_4 & A_1 & A_2\\
+\text{Trad.} & .080 & .650 & .120 & .120 & .012 & .018\\
+\text{Prog.} & .165 & .630 & .075 & .095 & .023 & .012
+\end{array}
+\end{equation*}
+
+\textbf{Análisis.} (i) $P^n$ por Chapman--Kolmogorov; (ii) $\boldsymbol\pi^{(n)}=\boldsymbol\pi^{(0)}P^n$ para tres cohortes; (iii) $\boldsymbol\pi^*P=\boldsymbol\pi^*$, $\sum\pi^*_i=1$, y la brecha espectral $1-|\lambda_2|$; (iv) $N=(I-Q)^{-1}$, $\mathbf{t}=N\mathbf 1$ y $B=NR$, con tiempos condicionados al destino \cite{kemeny1960}. Se valida con Monte Carlo (50\,000 cuentas) y se hacen dos barridos: estrés $p_{i,E_4}+\delta$ con $\delta\in[0,0.08]$ y adopción parcial $P(\lambda)=(1-\lambda)P_{\text{trad}}+\lambda P_{\text{prog}}$.
+
+% ---------------------------------------------------------------------
+\section{Resultados y discusión}
+
+\subsection{Caminata aleatoria}
+\begin{table}[t]
+\centering
+\caption{Desenlaces de la sesión en $T=60$ (exacto; MC con $N=50\,000$)}
+\label{tab:rw}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Esc. & $P_{+B}$ & $\hat P_{+B}$ MC & $P_{-A}$ & $P_{\text{inc}}$ & $\Delta$ vs E1 & $u$ ($T{=}\infty$)\\
+\midrule
+E1 & .291 & .292 & .065 & .644 & --- & .818\\
+E2 & .680 & .681 & .006 & .314 & $+38.9$ pp & .983\\
+E3 & .108 & .107 & .111 & .781 & $-18.4$ pp & .593\\
+E3a & .185 & .186 & .111 & .704 & $-10.6$ pp & .626\\
+E3b & .187 & .188 & .065 & .748 & $-10.4$ pp & .807\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_rw2_probabilidades_escenarios.pdf}
+\caption{Probabilidad de cada desenlace por escenario. Barras: Monte Carlo con IC de Wilson 95\%; trazos negros: valor exacto.}
+\label{fig:rw2}
+\end{figure}
+
+\textbf{P1: el horizonte finito es esencial.} En E1 la compra ocurre con probabilidad 29.1\%, el abandono activo con 6.5\% y el 64.4\% de sesiones termina inconclusa (Tabla~\ref{tab:rw}). La no-compra total, 70.9\%, queda a 0.7~pp del benchmark empírico. Si se ignorara el límite de sesión, la ruina del jugador predeciría 81.8\% de compras, porque cualquier deriva positiva termina ganando con tiempo infinito. El fenómeno de \emph{solo estaba mirando} aparece únicamente con $T$ finito (Fig.~\ref{fig:rw4}c). Monte Carlo coincide con lo exacto con error máximo de 0.001 en todos los escenarios (Fig.~\ref{fig:rw2}).
+
+\textbf{P2: velocidad de la decisión.} Dentro de la sesión, la compra en E1 ocurre en promedio en el paso 39.0 (117~s). Bajo urgencia + anclaje se adelanta a 30.3 (91~s) y el abandono consciente prácticamente desaparece (0.6\%): la presión comercial no solo eleva la probabilidad de compra, también reduce el tiempo para reflexionar.
+
+\textbf{P3: presión comercial vs.\ \emph{nudge}.} E2 multiplica la compra por 2.34. El \emph{nudge} completo la reduce en 18.4~pp ($-63\%$ relativo, EE pareado 0.17~pp gracias a CRN), y en E3 el abandono consciente (11.1\%) llega a superar a la compra impulsiva. Las ablaciones muestran que bajar la deriva (E3a, $-10.6$~pp) y subir la barrera (E3b, $-10.4$~pp) aportan efectos similares y complementarios. Localmente alrededor de E1, $\partial P_{+B}/\partial X_0\approx+5.9$~pp por unidad de anclaje y $\partial P_{+B}/\partial B\approx-5.9$~pp por unidad de barrera: un precio tachado y un paso extra de confirmación se compensan casi uno a uno (Fig.~\ref{fig:rw4}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rw4_sensibilidad_multiparametrica.pdf}
+\caption{Sensibilidad exacta de $P_{+B}$: (a) plano $(p,B)$; (b) anclaje $X_0$ con y sin \emph{nudge}; (c) duración de la sesión $T$, con el límite $T=\infty$ punteado.}
+\label{fig:rw4}
+\end{figure*}
+
+\subsection{Cadena de Markov}
+\begin{table}[t]
+\centering
+\caption{Métricas absorbentes (régimen A, inicio en $E_2$) y estacionarias (régimen B)}
+\label{tab:mc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Métrica & Tradicional & Programado\\
+\midrule
+$B_{E_2,A_1}$: P(llegar a DPF) exacta / MC & .233 / .231 & .621 / .621\\
+$t_{E_2}$: meses hasta absorción & 19.1 & 18.3\\
+$N_{E_2,E_1}$: meses ahorrando activamente & 2.5 & 6.5\\
+$N_{E_2,E_3}$: meses en dormancia & 5.7 & 2.6\\
+$P^{12}_{E_2,A_1}$: DPF al primer año & .115 & .295\\
+$\pi^*_{E_1}+\pi^*_{A_1}$: fondeo estable & .227 & .569\\
+$\pi^*_{E_3}+\pi^*_{A_2}$: dormancia + vacancia & .312 & .119\\
+$|\lambda_2|$ / tiempo de relajación & .873 / 7.4 m & .870 / 7.2 m\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{P4: éxito individual.} Una cuenta transaccional tradicional llega a DPF solo en 23.3\% de los casos; con ahorro programado, en 62.1\% (Tabla~\ref{tab:mc}). La duración total del ciclo casi no cambia (19.1 vs.\ 18.3 meses); lo que cambia es \emph{cómo} se usa ese tiempo. La matriz fundamental muestra que los meses de ahorro activo pasan de 2.5 a 6.5 y los de dormancia caen de 5.7 a 2.6 (Fig.~\ref{fig:mc1}b). Monte Carlo reproduce $B$ con error $<0.003$ y $\mathbf t$ con error relativo $<1\%$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_mc1_absorcion_y_tiempos.pdf}
+\caption{(a) Probabilidad acumulada $(P^n)_{E_2,A_1}$ y $(P^n)_{E_2,A_2}$; marcadores: Monte Carlo. (b) Meses esperados en cada estado antes de la absorción (fila $E_2$ de $N$).}
+\label{fig:mc1}
+\end{figure*}
+
+\textbf{P5: cartera de largo plazo.} En el régimen B, ambas cadenas son regulares y la distribución de cualquier cohorte converge a $\boldsymbol\pi^*$ a ritmo $|\lambda_2|^n$; a los 24 meses la distancia en variación total es $<0.02$. Con ahorro programado, el fondeo estable ($E_1+A_1$) sube de 22.7\% a 56.9\% de la cartera ($\times2.5$) y la fracción improductiva baja de 31.2\% a 11.9\% (Fig.~\ref{fig:mc3}). Se verificó numéricamente la identidad $\boldsymbol\pi^*_T=(\boldsymbol\pi^*_A P_{A,T})N$, que conecta ambos regímenes (error $<10^{-15}$): la presencia de cada estado en la cartera es la tasa de reingreso por el tiempo medio que un cliente pasa allí.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mc3_composicion_estacionaria.pdf}
+\caption{Distribución estacionaria de la cartera por producto (en \%). Los trazos muestran la cartera simulada en el mes 120.}
+\label{fig:mc3}
+\end{figure}
+
+\textbf{P6: robustez y adopción.} Un aumento de choques $\delta=0.08$ mensual reduce $B_{E_2,A_1}$ de 23.3\% a 20.0\% en el producto tradicional y de 62.1\% a 54.6\% en el programado: la caída relativa es similar ($-14\%$ vs.\ $-12\%$), y el programado sigue siendo 2.7 veces más eficaz. Para que una cuenta transaccional tenga más de 50\% de probabilidad de llegar a DPF, basta una adopción efectiva del débito automático de $\lambda^*=0.685$.
+
+\textbf{Limitaciones.} En la caminata, los pasos independientes ignoran la fatiga y el aprendizaje dentro de la sesión, y $(p,q,r)$ están calibrados contra cifras agregadas, no estimados con datos de \emph{clickstream}. En la cadena, la propiedad de Markov omite la duración en un estado (una cuenta dormante hace 11 meses tiende más a cerrarse) y la homogeneidad temporal ignora la estacionalidad ecuatoriana (décimos, utilidades). Ambas son extensiones naturales: cadenas no homogéneas $P(t)$ o modelos \emph{mover--stayer}.
+
+% ---------------------------------------------------------------------
+\section{Conclusiones}
+\begin{enumerate}
+\item Una caminata aleatoria de tres parámetros con horizonte finito reproduce la tasa empírica de abandono de carrito (70.9\% vs.\ 70.2\%). Sin el horizonte $T$, el modelo sobreestima la compra en más de 50~pp.
+\item La presión comercial (anclaje + urgencia) más que duplica la compra impulsiva, y un \emph{nudge} de fricción la reduce en 63\%. Cambiar la deriva y cambiar el umbral aportan efectos comparables y complementarios.
+\item En la cadena de Markov, el ahorro programado no alarga la vida de la cuenta: redistribuye su tiempo de la dormancia al ahorro activo, y así eleva la probabilidad de llegar a DPF de 23\% a 62\% y el fondeo estable de la cartera de 23\% a 57\%.
+\item La validación cruzada entre cálculo exacto y Monte Carlo (errores $<0.003$) muestra que ambos enfoques coinciden. Como mejoras futuras, se propone estimar las probabilidades con microdatos bancarios y de navegación e incorporar estacionalidad y heterogeneidad de clientes.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\begin{thebibliography}{99}
+\bibitem{laibson1997} D. Laibson, ``Golden eggs and hyperbolic discounting,'' \emph{Q. J. Econ.}, vol.~112, no.~2, pp.~443--478, 1997.
+\bibitem{findex2021} A. Demirgüç-Kunt, L. Klapper, D. Singer, and S. Ansar, \emph{The Global Findex Database 2021}. Washington, DC, USA: World Bank, 2022.
+\bibitem{ratcliff1978} R. Ratcliff, ``A theory of memory retrieval,'' \emph{Psychol. Rev.}, vol.~85, no.~2, pp.~59--108, 1978.
+\bibitem{krajbich2010} I. Krajbich, C. Armel, and A. Rangel, ``Visual fixations and the computation and comparison of value in simple choice,'' \emph{Nat. Neurosci.}, vol.~13, pp.~1292--1298, 2010.
+\bibitem{thaler2008} R. H. Thaler and C. R. Sunstein, \emph{Nudge: Improving Decisions About Health, Wealth, and Happiness}. New Haven, CT, USA: Yale Univ. Press, 2008.
+\bibitem{ashraf2006} N. Ashraf, D. Karlan, and W. Yin, ``Tying Odysseus to the mast: Evidence from a commitment savings product in the Philippines,'' \emph{Q. J. Econ.}, vol.~121, no.~2, pp.~635--672, 2006.
+\bibitem{thaler2004} R. H. Thaler and S. Benartzi, ``Save More Tomorrow: Using behavioral economics to increase employee saving,'' \emph{J. Polit. Econ.}, vol.~112, no.~S1, pp.~S164--S187, 2004.
+\bibitem{prelec1998} D. Prelec and G. Loewenstein, ``The red and the black: Mental accounting of savings and debt,'' \emph{Marketing Sci.}, vol.~17, no.~1, pp.~4--28, 1998.
+\bibitem{baymard2024} Baymard Institute, ``Cart abandonment rate statistics,'' 2024. [Online]. Available: \url{https://baymard.com/lists/cart-abandonment-rate}
+\bibitem{feller1968} W. Feller, \emph{An Introduction to Probability Theory and Its Applications}, vol.~1, 3rd ed. New York, NY, USA: Wiley, 1968.
+\bibitem{karlan2016} D. Karlan, M. McConnell, S. Mullainathan, and J. Zinman, ``Getting to the top of mind: How reminders increase saving,'' \emph{Manage. Sci.}, vol.~62, no.~12, pp.~3393--3411, 2016.
+\bibitem{kemeny1960} J. G. Kemeny and J. L. Snell, \emph{Finite Markov Chains}. Princeton, NJ, USA: Van Nostrand, 1960.
+\end{thebibliography}
+
+\end{document}
