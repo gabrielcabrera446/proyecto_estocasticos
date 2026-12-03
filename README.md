@@ -21,6 +21,21 @@ Este proyecto desarrolla de forma **modular, reproducible y 100% local** dos apl
 
 ---
 
+## Ejecutar el código en tu computadora
+
+Necesitas Python 3.9 o superior. Con estas líneas bajas el repositorio, instalas las librerías y corres los dos módulos (tarda unos 6 segundos):
+
+```bash
+git clone https://github.com/gabrielcabrera446/proyecto_estocasticos.git
+cd proyecto_estocasticos
+python -m pip install -r requirements.txt
+python ejecutar.py
+```
+
+En Mac o Linux usa `python3` en lugar de `python` si el primero no existe. Para correr un solo módulo: `python ejecutar.py rw` (caminata aleatoria) o `python ejecutar.py mc` (cadena de Markov). También se pueden correr por separado: `python Random_Walks/src/main.py` y `python Cadenas_Markov/src/main.py`. Las figuras y tablas se regeneran en `results/` de cada módulo.
+
+---
+
 ## 2. Arquitectura Modular de Directorios
 
 ```text
